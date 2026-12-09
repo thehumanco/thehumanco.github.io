@@ -2,7 +2,7 @@
 title: RoboCap-10k
 date: November 2026
 order: 5
-author: Vincent Liu, Ademi Adeniji
+author: GSI Team
 description: A new standard for egocentric robot data: 10,000 hours of real work, with metric 3D action labels
 unrelease: false
 ---

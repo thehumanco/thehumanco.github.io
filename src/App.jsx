@@ -130,6 +130,7 @@ function Landing() {
 // Placeholder art until posts set `cover:` (image or .mp4) in their frontmatter.
 // One painting per post (keyed by slug, so adding a post doesn't reshuffle the others).
 const MONETS = {
+  'robowrist-1k': '/thumbnails/the-magpie.jpg',
   'robocap-10k': '/thumbnails/the-coalmen.jpg',
   'the-robocap-for-robot-learning': '/thumbnails/water-lilies.jpg',
   'the-human-centric-robotics-platform': '/thumbnails/parliament-sunset.jpg',

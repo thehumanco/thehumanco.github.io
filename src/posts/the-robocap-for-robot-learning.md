@@ -2,7 +2,7 @@
 title: RoboCap, for Robot Learning
 date: September 2026
 order: 4
-author: Vincent Liu, Ademi Adeniji
+author: GSI Team
 description: A deep dive into the hardware and our state-of-the-art 3D AI models
 unrelease: false
 ---
