@@ -56,7 +56,7 @@ We checked that alignment against the motion itself. Across 300 wrist streams fr
 
 People also put things on the wrong way round. Operators occasionally wear the wrist cameras on the opposite arms, so we compare the 3D angular velocity measured by each wrist gyroscope with that of each hand tracked from the head cameras, and a single statistic over both wrists decides between the labelled and the swapped assignment. Its distribution is strongly bimodal, so the decision is unambiguous for nearly all recordings; reversed recordings have their streams swapped, and the few the test cannot decide are excluded.
 
-## Online calibration using close-up VIO
+## Online calibration using proximal VIO
 
 Every RoboWrist is factory calibrated against an AprilGrid target for its lens, camera–IMU transform, and IMU intrinsics. As with the RoboCap, that is where calibration starts. In the field, every unit is calibrated online from its own recordings. On the windows with the most rotation, the gyroscope predicts how the camera turned between frames, and tracked features must agree with that rotation under the epipolar constraint; this solves each unit's lens and camera–IMU rotation, while its focal length comes from a video-only bundle adjustment over the unit's recordings. A second fit estimates the camera–IMU time offset of every recording, checked for agreement across windows and against held-out residuals; where the windows do not agree, the recording takes its unit's typical offset.
 
