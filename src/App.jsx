@@ -243,7 +243,8 @@ function Home() {
 const textOf = (node) =>
   typeof node === 'string' ? node : Array.isArray(node) ? node.map(textOf).join('') : textOf(node?.props?.children ?? '')
 
-// Which section the reader is in: the last `## heading` above 40% of the viewport,
+// Which section the reader is in: the last `## heading` above 40% of the viewport (or anywhere
+// on screen once scrolled to the bottom),
 // or the title (TITLE_ID) before the first heading is reached.
 const TITLE_ID = 'post-title'
 function useActiveSection(sections) {
@@ -251,9 +252,13 @@ function useActiveSection(sections) {
   useEffect(() => {
     const onScroll = () => {
       let current = TITLE_ID
+      // At the bottom of the page, short final sections can never reach the 40% line,
+      // so the threshold becomes the whole viewport.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      const line = window.innerHeight * (atBottom ? 1 : 0.4)
       for (const { id } of sections) {
         const el = document.getElementById(id)
-        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) current = id
+        if (el && el.getBoundingClientRect().top < line) current = id
       }
       setActive(current)
     }
